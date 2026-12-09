@@ -3,11 +3,16 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, MessageCircle } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
 import { WHATSAPP_OWNER_NUMBER } from "../../lib/contact";
-import { ORDER_RECEIPT_PARAM, isOrderCode, readOrderReceipt, type OrderReceipt as Receipt } from "../../lib/orders/receipt";
+import { ORDER_RECEIPT_PARAM, isOrderCode, readOrderReceipt } from "../../lib/orders/receipt";
 import { formatDOP } from "../../types/product";
+
+// Receipts live on this device. Keep the initial hydration snapshot identical to the server.
+const subscribeToHydration = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
 
 const dateFormat = new Intl.DateTimeFormat("es-DO", { dateStyle: "long", timeStyle: "short" });
 
@@ -17,12 +22,12 @@ export default function OrderReceipt() {
   const router = useRouter();
   const pathname = usePathname();
   const code = params.get(ORDER_RECEIPT_PARAM);
-  const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
+  const receipt = useMemo(
+    () => hydrated && isOrderCode(code) ? readOrderReceipt(code) : null,
+    [hydrated, code],
+  );
   const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    setReceipt(isOrderCode(code) ? readOrderReceipt(code) : null);
-  }, [code]);
 
   useEffect(() => {
     if (isOrderCode(code)) sectionRef.current?.focus({ preventScroll: true });

@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint . --ext .js,.jsx,.ts,.tsx,.mjs,.cjs",
+    "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "studio": "npm --prefix studio run dev",
     "studio:install": "npm --prefix studio ci",
@@ -24,26 +24,26 @@
     "@clerk/localizations": "3.37.9",
     "@clerk/nextjs": "6.39.7",
     "@clerk/shared": "3.48.0",
-    "@opennextjs/cloudflare": "1.20.7",
+    "@opennextjs/cloudflare": "1.20.20",
     "@sanity/client": "7.27.0",
     "framer-motion": "^11.18.2",
     "lucide-react": "^0.469.0",
-    "next": "15.5.27",
-    "react": "19.1.9",
-    "react-dom": "19.1.9",
+    "next": "16.5.1",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "zustand": "^5.0.2"
   },
   "devDependencies": {
     "@types/node": "^20.17.10",
-    "@types/react": "19.1.17",
-    "@types/react-dom": "19.1.11",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
     "autoprefixer": "^10.4.20",
-    "eslint": "8.57.1",
-    "eslint-config-next": "15.5.27",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
-    "wrangler": "4.146.0"
+    "wrangler": "4.148.0"
   },
   "engines": {
     "node": ">=22.13.0"

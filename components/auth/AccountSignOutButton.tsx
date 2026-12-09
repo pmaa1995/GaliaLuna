@@ -9,10 +9,7 @@ export default function AccountSignOutButton() {
   return (
     <button
       type="button"
-      onClick={async () => {
-        await clerk.signOut();
-        window.location.assign("/");
-      }}
+      onClick={() => clerk.signOut({ redirectUrl: "/" })}
     >
       Cerrar sesión
       <LogOut size={16} aria-hidden="true" />

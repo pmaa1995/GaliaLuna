@@ -59,6 +59,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <StoreShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", ...productSchema(data.product) }) }} />
       <ProductDetailView
+        key={data.product._id}
         product={data.product}
         relatedProducts={data.relatedProducts}
       />

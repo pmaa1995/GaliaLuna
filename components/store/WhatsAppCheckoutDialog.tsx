@@ -312,24 +312,29 @@ export interface WhatsAppCheckoutSubmitResult {
   whatsappUrl: string | null;
 }
 
-export default function WhatsAppCheckoutDialog({
-  open,
+export default function WhatsAppCheckoutDialog({ open, ...props }: WhatsAppCheckoutDialogProps) {
+  return open ? <CheckoutForm {...props} /> : null;
+}
+
+function CheckoutForm({
   onClose,
   items,
   source,
   onSubmitted,
-}: WhatsAppCheckoutDialogProps) {
-  const [formValues, setFormValues] = useState<CheckoutFormValues>(emptyForm);
+}: Omit<WhatsAppCheckoutDialogProps, "open">) {
+  const [formValues, setFormValues] = useState(readGuestDraft);
   const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
   const [signedIn, setSignedIn] = useState(false);
-  const [showDetails, setShowDetails] = useState(false);
+  const [showDetails, setShowDetails] = useState(() =>
+    Boolean(formValues.sector || formValues.addressLine2 || formValues.deliveryNotes),
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submittingRef = useRef(false);
   const editedRef = useRef(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  useModalAccessibility(dialogRef, open, onClose, !isSubmitting);
+  useModalAccessibility(dialogRef, true, onClose, !isSubmitting);
 
   const total = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
@@ -338,15 +343,7 @@ export default function WhatsAppCheckoutDialog({
   const pieces = items.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => {
-    if (!open) return;
-
     let cancelled = false;
-    editedRef.current = false;
-    const draft = readGuestDraft();
-    setFormValues(draft);
-    setShowDetails(Boolean(draft.sector || draft.addressLine2 || draft.deliveryNotes));
-    setSignedIn(false);
-    setError("");
     // Resolves immediately for guests; signed-in shoppers get their saved delivery data.
     void loadSignedInClerk().then((clerk) => {
       if (cancelled || !clerk?.user) return;
@@ -354,9 +351,7 @@ export default function WhatsAppCheckoutDialog({
       if (!editedRef.current) setFormValues(readAccountPrefill(clerk.user));
     });
     return () => { cancelled = true; };
-  }, [open]);
-
-  if (!open) return null;
+  }, []);
 
   const updateField =
     (key: keyof CheckoutFormValues) =>

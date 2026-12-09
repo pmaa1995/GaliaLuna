@@ -57,7 +57,7 @@ Fuentes técnicas: [Next.js JSON-LD](https://nextjs.org/docs/app/guides/json-ld)
 
 ## Dependencias revisadas el 1 de octubre de 2026
 
-Versiones fijadas: Next.js 15.5.27, React/React DOM 19.1.9, Clerk 6.39.7, OpenNext Cloudflare 1.20.7 y Wrangler 4.146.0. Un override compatible corrige PostCSS dentro de Next.
+Versiones fijadas: Next.js 16.5.1, React/React DOM 19.2.9, Clerk 6.39.7, OpenNext Cloudflare 1.20.20 y Wrangler 4.148.0. Un override compatible corrige PostCSS dentro de Next.
 
 La tienda usa `@sanity/client` 7.27.0; ya no instala Sanity Studio, `next-sanity` ni `styled-components`. Su auditoría npm pasó de los 15 avisos pendientes a **0 avisos conocidos**. El Studio se valida y audita por separado en `studio/`; su instalación no forma parte del Worker. Una auditoría sin avisos conocidos no sustituye revisar permisos, datos y comportamiento en producción.
 

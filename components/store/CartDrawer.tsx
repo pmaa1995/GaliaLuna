@@ -10,7 +10,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 
 import {
   calculateCartCount,
@@ -80,7 +80,6 @@ const CartLineItem = memo(function CartLineItem({
 
 export default function CartDrawer({ floating = true }: { floating?: boolean }) {
   const prefersReducedMotion = useReducedMotion();
-  const [hasMounted, setHasMounted] = useState(false);
   const dialogRef = useRef<HTMLElement>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
@@ -92,15 +91,9 @@ export default function CartDrawer({ floating = true }: { floating?: boolean }) 
   const removeItem = useCartStore((state) => state.removeItem);
   const setQuantity = useCartStore((state) => state.setQuantity);
 
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
-
-  const safeItems = hasMounted ? items : [];
-  const safeIsOpen = hasMounted ? isOpen : false;
-  const total = calculateCartTotal(safeItems);
-  const totalItems = calculateCartCount(safeItems);
-  useModalAccessibility(dialogRef, safeIsOpen, closeCart);
+  const total = calculateCartTotal(items);
+  const totalItems = calculateCartCount(items);
+  useModalAccessibility(dialogRef, isOpen, closeCart);
 
 
   return (
@@ -110,10 +103,10 @@ export default function CartDrawer({ floating = true }: { floating?: boolean }) 
         onClick={openCart}
         aria-label={`Abrir pedido (${totalItems})`}
         aria-haspopup="dialog"
-        aria-expanded={safeIsOpen}
-        tabIndex={safeIsOpen ? -1 : 0}
+        aria-expanded={isOpen}
+        tabIndex={isOpen ? -1 : 0}
         className={`fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 border border-[color:var(--line-strong)] bg-[color:var(--paper)] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--ink)] shadow-[0_12px_28px_rgba(43,42,40,0.12)] transition duration-200 ease-editorial hover:bg-[color:var(--bg-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)] ${
-          safeIsOpen ? "pointer-events-none opacity-0" : "opacity-100"
+          isOpen ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
         <ShoppingBag className="h-3.5 w-3.5" />
@@ -121,7 +114,7 @@ export default function CartDrawer({ floating = true }: { floating?: boolean }) 
       </button> : null}
 
       <AnimatePresence initial={false}>
-        {safeIsOpen ? (
+        {isOpen ? (
           <motion.div
             key="cart"
             className="sheet-overlay"
@@ -149,7 +142,7 @@ export default function CartDrawer({ floating = true }: { floating?: boolean }) 
             </header>
 
             <div className="sheet-body">
-              {safeItems.length === 0 ? (
+              {items.length === 0 ? (
                 <div className="cart-empty">
                   <p className="sheet-title">Tu pedido está vacío</p>
                   <p>Añade piezas desde la colección y envíanos tu pedido por WhatsApp cuando quieras.</p>
@@ -157,7 +150,7 @@ export default function CartDrawer({ floating = true }: { floating?: boolean }) 
                 </div>
               ) : (
                 <ul className="cart-lines">
-                  {safeItems.map((item) => (
+                  {items.map((item) => (
                     <CartLineItem
                       key={item.id}
                       item={item}
@@ -170,7 +163,7 @@ export default function CartDrawer({ floating = true }: { floating?: boolean }) 
               )}
             </div>
 
-            {safeItems.length > 0 ? (
+            {items.length > 0 ? (
               <footer className="sheet-foot">
                 <p className="sheet-total"><span>Total estimado</span><strong>{formatDOP(total)}</strong></p>
                 <button type="button" onClick={() => setIsCheckoutOpen(true)} className="sheet-submit">
@@ -188,7 +181,7 @@ export default function CartDrawer({ floating = true }: { floating?: boolean }) 
       <WhatsAppCheckoutDialog
         open={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
-        items={safeItems}
+        items={items}
         source="cart"
         onSubmitted={(result) => {
           // The home page shows the receipt; the cart starts empty for the next order.

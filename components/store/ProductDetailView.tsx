@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Plus, X, ZoomIn } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { WHATSAPP_OWNER_NUMBER } from "../../lib/contact";
 import { categoryHref } from "../../lib/storefront";
@@ -43,12 +43,6 @@ export default function ProductDetailView({ product, relatedProducts }: ProductD
   const directCheckoutItems = useMemo(() => [{ ...toCartProductSnapshot(product), quantity: 1 }], [product]);
 
   useModalAccessibility(zoomRef, isZoomOpen, () => setIsZoomOpen(false));
-
-  useEffect(() => {
-    setActiveIndex(0);
-    setIsZoomOpen(false);
-    setIsCheckoutOpen(false);
-  }, [product._id]);
 
   const previousImage = () => setActiveIndex((index) => (index - 1 + gallery.length) % gallery.length);
   const nextImage = () => setActiveIndex((index) => (index + 1) % gallery.length);

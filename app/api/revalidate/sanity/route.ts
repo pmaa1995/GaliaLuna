@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   }
 
   for (const tag of SANITY_CACHE_TAG_LIST) {
-    revalidateTag(tag);
+    revalidateTag(tag, { expire: 0 });
   }
 
   revalidatePath("/");

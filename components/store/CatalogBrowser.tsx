@@ -13,7 +13,12 @@ export default function CatalogBrowser({ products, initialFilters, category, bas
   const [filters, setFilters] = useState(initialFilters);
   const [showFilters, setShowFilters] = useState(false);
   const restoredScroll = useRef(false);
-  useEffect(() => { setFilters(parseStoreFilters(new URLSearchParams(window.location.search))); }, [initialFilters]);
+  useEffect(() => {
+    // App Router can restore a cached catalog whose server props predate native history edits.
+    const query = parseStoreFilters(new URLSearchParams(window.location.search));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize with browser history on route restoration
+    setFilters((current) => filtersQuery(current) === filtersQuery(query) ? current : query);
+  }, [initialFilters]);
   useEffect(() => {
     const restore = () => setFilters(parseStoreFilters(new URLSearchParams(window.location.search)));
     window.addEventListener("popstate", restore);
