@@ -8,7 +8,7 @@ import { useMemo, useRef, useState } from "react";
 import { WHATSAPP_OWNER_NUMBER } from "../../lib/contact";
 import { categoryHref } from "../../lib/storefront";
 import { useCartStore } from "../../store/cartStore";
-import { FALLBACK_PRODUCT_IMAGE, PRODUCT_IMAGE_BLUR_DATA_URL, formatDOP, toCartProductSnapshot, type Product } from "../../types/product";
+import { FALLBACK_PRODUCT_IMAGE, formatDOP, toCartProductSnapshot, type Product } from "../../types/product";
 import ProductCard from "./ProductCard";
 import ProgressiveImage from "./ProgressiveImage";
 import useModalAccessibility from "./useModalAccessibility";
@@ -66,7 +66,6 @@ export default function ProductDetailView({ product, relatedProducts }: ProductD
         <section className="pdp__gallery" aria-label={`Imágenes de ${product.name}`}>
           <button type="button" className="pdp__image-stage" onClick={() => setIsZoomOpen(true)} aria-label={`Ampliar imagen de ${product.name}`}>
             <ProgressiveImage src={activeImage.url} alt={activeImage.alt || product.name} fill priority={activeIndex === 0} quality={85}
-              placeholder="blur" blurDataURL={PRODUCT_IMAGE_BLUR_DATA_URL}
               sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1439px) 54vw, 704px" className="pdp__image" />
             <span className="pdp__zoom-hint" aria-hidden="true"><ZoomIn size={16} />Ampliar</span>
           </button>

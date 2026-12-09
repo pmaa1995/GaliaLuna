@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { memo } from "react";
 import { useCartStore } from "../../store/cartStore";
-import { FALLBACK_PRODUCT_IMAGE, PRODUCT_IMAGE_BLUR_DATA_URL, formatDOP, toCartProductSnapshot, type Product } from "../../types/product";
+import { FALLBACK_PRODUCT_IMAGE, formatDOP, toCartProductSnapshot, type Product } from "../../types/product";
 import ProgressiveImage from "./ProgressiveImage";
 
 interface ProductCardProps {
@@ -28,7 +28,7 @@ function ProductCard({ product, priority = false, onAddToCart }: ProductCardProp
   return <article className="shop-product-card" data-product-price={product.price}>
     <div className="shop-product-media">
       <Link href={href} className="shop-product-image" aria-label={`Ver ${product.name}`}>
-        <ProgressiveImage src={image.url} alt={image.alt || product.name} fill priority={priority} quality={75} sizes="(max-width: 639px) calc(50vw - 24px), (max-width: 1023px) calc(33vw - 24px), (max-width: 1519px) calc(25vw - 32px), 340px" placeholder="blur" blurDataURL={PRODUCT_IMAGE_BLUR_DATA_URL} />
+        <ProgressiveImage src={image.url} alt={image.alt || product.name} fill priority={priority} quality={75} sizes="(max-width: 639px) calc(50vw - 24px), (max-width: 1023px) calc(33vw - 24px), (max-width: 1519px) calc(25vw - 32px), 340px" />
         {(soldOut || product.badge) && <span className="shop-product-badge">{soldOut ? "Agotado" : product.badge}</span>}
       </Link>
       {!soldOut && <button type="button" className="shop-product-add" onClick={add} aria-label={`Añadir ${product.name} al pedido`} title="Añadir al pedido"><Plus size={18} aria-hidden="true" /></button>}
