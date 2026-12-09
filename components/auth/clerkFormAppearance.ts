@@ -1,12 +1,12 @@
 // Colors and shape come from the storefront tokens; layout details live in app/storefront.css (.auth .cl-*).
 export const clerkFormAppearance = {
   variables: {
-    colorPrimary: "#4b8e80",
-    colorText: "#2c2a27",
-    colorTextSecondary: "#5e5851",
-    colorBackground: "#ffffff",
-    colorInputBackground: "#ffffff",
-    colorInputText: "#2c2a27",
+    colorPrimary: "#171614",
+    colorText: "#171614",
+    colorTextSecondary: "#564c44",
+    colorBackground: "#f5f0e8",
+    colorInputBackground: "#f5f0e8",
+    colorInputText: "#171614",
     colorDanger: "#a8453b",
     borderRadius: "0px",
     fontFamily: "var(--font-inter), system-ui, sans-serif",

@@ -1,7 +1,10 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 
 import StoreShell from "../components/store/StoreShell";
-import HomeEditorial from "../components/store/HomeEditorial";
+import CatalogBrowser from "../components/store/CatalogBrowser";
+import { Suspense } from "react";
+import OrderReceipt from "../components/store/OrderReceipt";
+import { parseStoreFilters, searchParamsToURL, selectHomeProducts } from "../lib/storefront";
 import { getHomePageData } from "../lib/catalogData";
 import { SITE_URL, productSchema, serializeJsonLd } from "../lib/seo";
 
@@ -60,8 +63,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 3600;
 const HOME_SCHEMA_PRODUCT_LIMIT = 24;
 
-export default async function HomePage() {
-  const { activeProducts, homeShowcase } = await getHomePageData();
+export default async function HomePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { activeProducts } = await getHomePageData();
+  const firstRow = selectHomeProducts(activeProducts);
+  const featuredIds = new Set(firstRow.map((product) => product._id));
+  const catalog = [...firstRow, ...activeProducts.filter((product) => !featuredIds.has(product._id))];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -69,7 +75,7 @@ export default async function HomePage() {
       { "@type": "OnlineStore", "@id": SITE_URL + "#store", name: "Galia Luna", url: SITE_URL, description: SITE_DESCRIPTION },
       {
         "@type": "ItemList",
-        itemListElement: activeProducts.slice(0, HOME_SCHEMA_PRODUCT_LIMIT).map((product, index) => ({
+        itemListElement: catalog.slice(0, HOME_SCHEMA_PRODUCT_LIMIT).map((product, index) => ({
           "@type": "ListItem", position: index + 1, item: productSchema(product),
         })),
       },
@@ -82,11 +88,15 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <HomeEditorial
-        products={activeProducts}
-        heroProducts={homeShowcase.heroProducts}
-        featuredProduct={homeShowcase.featuredProduct}
-      />
+      <Suspense fallback={null}><OrderReceipt /></Suspense>
+      <section className="shop-home-catalog" aria-labelledby="home-catalog-title">
+        <h1 id="home-catalog-title" className="sr-only">Colección de joyas Galia Luna</h1>
+        <CatalogBrowser
+          products={catalog}
+          initialFilters={parseStoreFilters(searchParamsToURL(await searchParams))}
+          basePath="/"
+        />
+      </section>
     </StoreShell>
   );
 }

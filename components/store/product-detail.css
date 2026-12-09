@@ -26,12 +26,12 @@
 .pdp__price { margin-top: 24px; color: var(--ink); font-size: 21px; font-variant-numeric: tabular-nums; }
 .pdp__availability { display: flex; gap: 8px; align-items: center; margin-top: 12px; color: var(--ink-soft); font-size: 12px; }
 .pdp__availability::before { content: ""; width: 5px; height: 5px; background: var(--ink-soft); border-radius: 50%; }
-.pdp__availability--available::before { background: var(--brand-sage); }
+.pdp__availability--available::before { background: var(--status-available); }
 .pdp__purchase { display: grid; gap: 10px; margin-top: 28px; }
 .pdp__button { display: flex; min-height: 52px; width: 100%; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; padding: 14px 16px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .055em; transition: background-color .15s ease; }
 .pdp__button svg { flex-shrink: 0; }
-.pdp__button--primary { color: #111; background: var(--brand-sage); }
-.pdp__button--primary:not(:disabled):hover { background: #55998b; }
+.pdp__button--primary { color: var(--action-primary-ink); background: var(--action-primary); }
+.pdp__button--primary:not(:disabled):hover { background: var(--action-primary-hover); }
 .pdp__button--secondary { color: var(--ink); border-color: var(--line-strong); background: transparent; }
 .pdp__button--secondary:hover { background: var(--bg-soft); }
 .pdp__purchase-note { margin-top: 4px; max-width: 50ch; color: var(--ink-soft); font-size: 12px; line-height: 1.7; }
@@ -50,7 +50,7 @@
 .pdp__related-heading h2 { font-family: var(--font-playfair), Georgia, serif; font-size: clamp(2rem, 3vw, 3rem); line-height: 1.1; }
 .pdp__related-heading a { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-soft); font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
 .pdp__related-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.pdp-zoom { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(30, 29, 26, .68); }
+.pdp-zoom { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(23, 22, 20, .68); }
 .pdp-zoom__dialog { display: flex; flex-direction: column; width: min(1120px, 100%); height: min(90dvh, 1100px); background: var(--paper); }
 .pdp-zoom__dialog header { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 16px; padding: 10px 16px; }
 .pdp-zoom__dialog h2 { min-width: 0; font-family: var(--font-playfair), Georgia, serif; font-size: 22px; line-height: 1.1; overflow-wrap: anywhere; }

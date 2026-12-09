@@ -27,7 +27,7 @@ export default function StoreHeader({ categories }: { categories: CollectionCate
           <button className="shop-icon-button shop-search-trigger" aria-label="Buscar piezas" aria-haspopup="dialog" onClick={() => setSearchOpen(true)}>
             <Search size={19} aria-hidden="true" /><span>Buscar</span>
           </button>
-          <Link href="/" className="shop-wordmark" aria-label="Galia Luna, inicio">Galia Luna<span>JOYERÍA & ACCESORIOS</span></Link>
+          <Link href="/" className="shop-wordmark" aria-label="Galia Luna, inicio">Galia Luna<span>Hand made Jewelry</span></Link>
           <div className="shop-header-actions">
             <Link href="/mi-cuenta" className="shop-icon-button shop-account" aria-label="Mi cuenta"><User size={19} aria-hidden="true" /><span>Mi cuenta</span></Link>
             <button className="shop-icon-button shop-bag" onClick={openCart} aria-label={`Abrir pedido (${mounted ? count : 0} piezas)`} aria-haspopup="dialog"><ShoppingBag size={19} aria-hidden="true" /><span className="shop-count">{mounted ? count : 0}</span></button>

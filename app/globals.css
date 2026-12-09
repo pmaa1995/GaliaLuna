@@ -6,27 +6,39 @@
   :root {
     color-scheme: light;
 
-    /* Option 4: Lujo Natural (mas Galia Luna, menos MuyMila) */
-    --brand-sage: #4b8e80;   /* CTA principal */
-    --brand-coral: #dfa39d;  /* CTA secundario / consultar */
-    --brand-sand: #ddd0ba;   /* apoyo calido / hovers */
+    /* Official Galia Luna palette supplied by the brand. */
+    --brand-ivory: #f5f0e8;
+    --brand-champagne: #d8c5aa;
+    --brand-sand: #c5ad91;
+    --brand-taupe: #958173;
+    --brand-gold: #b99a63;
+    --brand-black: #171614;
+    --brand-sage: #a9aa91;
 
-    --band-sky: #a9c9c0;     /* header superior */
-    --band-aqua: #ddd0ba;    /* nav secundaria */
-    --hero-rose: #e7d4cf;    /* hero principal */
-    --ticker-lime: #c9d3b0;  /* franja rotativa */
-    --accent-peach: #dfa39d; /* apoyo visual */
+    --bg-shell: var(--brand-ivory);
+    --bg-soft: color-mix(in srgb, var(--brand-champagne) 42%, var(--brand-ivory));
+    --surface-raised: color-mix(in srgb, var(--brand-ivory) 92%, white);
+    --panel: rgba(245, 240, 232, 0.97);
+    --paper: var(--brand-ivory);
+    --ink: var(--brand-black);
+    /* Taupe alone is too light for small text on ivory. */
+    --ink-soft: #564c44;
+    --line: rgba(23, 22, 20, 0.13);
+    --line-strong: rgba(23, 22, 20, 0.3);
+    --metal: var(--brand-gold);
+    --focus-ring: var(--brand-black);
+    --status-available: #62634f;
+    --action-primary: var(--brand-gold);
+    --action-primary-hover: var(--brand-sand);
+    --action-primary-ink: var(--ink);
 
-    --bg-shell: #ffffff;
-    --bg-soft: #eee8df;
-    --panel: rgba(255, 255, 255, 0.95);
-    --paper: #f1ece4;
-    --ink: #2c2a27;
-    --ink-soft: #5e5851;
-    --line: rgba(44, 42, 39, 0.11);
-    --line-strong: rgba(44, 42, 39, 0.2);
-    --metal: var(--brand-sage);
-    --focus-ring: #255e52;
+    /* Compatibility aliases for the existing storefront components. */
+    --brand-coral: var(--brand-champagne);
+    --band-sky: var(--brand-ivory);
+    --band-aqua: var(--brand-champagne);
+    --hero-rose: var(--brand-champagne);
+    --ticker-lime: var(--brand-sage);
+    --accent-peach: var(--brand-sand);
 
     /* backwards-compat variables used by older files still in repo */
     --border-warm: var(--line);
@@ -49,10 +61,7 @@
     min-height: 100vh;
     max-width: 100%;
     overflow-x: clip;
-    background:
-      radial-gradient(circle at 0% 0%, rgba(169, 201, 192, 0.08), transparent 34%),
-      radial-gradient(circle at 100% 0%, rgba(223, 163, 157, 0.06), transparent 30%),
-      var(--bg-shell);
+    background: var(--bg-shell);
     color: var(--ink);
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     text-rendering: optimizeLegibility;
@@ -61,7 +70,7 @@
   }
 
   ::selection {
-    background: rgba(223, 163, 157, 0.22);
+    background: var(--brand-champagne);
     color: var(--ink);
   }
 
@@ -128,7 +137,7 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(246, 241, 233, 0.75),
+      rgba(245, 240, 232, 0.75),
       transparent
     );
     animation: shimmer 1.6s ease-in-out infinite;

@@ -1,10 +1,10 @@
 import type { Product, ProductCategory } from "../types/product";
 
 export const collectionCategories = [
-  { slug: "anillos", label: "Anillos", description: "Pequeños detalles, mucha personalidad. Encuentra tu próximo anillo." },
-  { slug: "aretes", label: "Aretes", description: "Un acento que transforma el conjunto. Explora nuestros aretes." },
-  { slug: "cadenas", label: "Cadenas", description: "Para llevar solas o combinar a tu manera. Descubre nuestras cadenas." },
-  { slug: "collares", label: "Collares", description: "Piezas que acompañan tu estilo y se llevan todas las miradas." },
+  { slug: "anillos", label: "Anillos", description: "Detrás de cada anillo hay una historia, elige la tuya" },
+  { slug: "aretes", label: "Aretes", description: "Aretes que cuentan historias" },
+  { slug: "cadenas", label: "Cadenas", description: "Para llevar solas o combinar a tu manera. Descubre la historia detrás de nuestras cadenas" },
+  { slug: "collares", label: "Collares", description: "Piezas protagonistas de historias" },
   { slug: "carteras", label: "Carteras", description: "El complemento para llevar tu estilo contigo." },
 ] as const;
 

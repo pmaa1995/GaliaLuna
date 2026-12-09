@@ -10,17 +10,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        shell: "#fbf7f1",
-        ink: "#141312",
-        muted: "#6f6a62",
-        gold: "#c7a46b",
+        shell: "#F5F0E8",
+        ink: "#171614",
+        muted: "#564C44",
+        gold: "#B99A63",
       },
       borderRadius: {
         brand: "18px",
         panel: "24px",
       },
       boxShadow: {
-        soft: "0 10px 30px rgba(20,19,18,0.06)",
+        soft: "0 10px 30px rgba(23,22,20,0.06)",
       },
       transitionTimingFunction: {
         editorial: "cubic-bezier(0.22, 1, 0.36, 1)",
