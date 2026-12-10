@@ -85,8 +85,12 @@
 .shop-footer p { font-size:12px; line-height:1.85; margin-bottom:12px; max-width:260px; }
 .shop-footer-grid span { display:block; font-size:11px; margin-top:7px; }
 .shop-footer-contact { text-decoration:underline; text-underline-offset:4px; }
-.shop-footer-bottom { border-top:1px solid var(--line-strong); min-height:68px; display:flex; justify-content:space-between; align-items:center; gap:24px; font-size:10px; }
+.shop-footer-bottom { border-top:1px solid var(--line-strong); min-height:68px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 24px; padding-block:12px; font-size:10px; }
 .shop-footer-bottom > div { display:flex; flex-wrap:wrap; gap:24px; }
+.shop-footer-credit { display:inline-flex; align-items:center; gap:6px; min-height:32px; font-size:11px; color:var(--ink-soft); }
+.shop-footer-credit strong { color:var(--ink); font-weight:600; }
+.shop-footer-credit:hover strong { text-decoration:underline; text-underline-offset:4px; }
+.shop-footer-credit svg { flex-shrink:0; }
 .shop-search-overlay { position:fixed; inset:0; z-index:80; background:rgba(23,22,20,.35); padding:60px 20px; overflow-y:auto; }
 .shop-search-dialog { max-width:700px; margin:auto; background:var(--paper); padding:32px 40px 40px; }
 .shop-dialog-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; }

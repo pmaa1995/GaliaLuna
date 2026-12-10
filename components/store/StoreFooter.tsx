@@ -11,6 +11,14 @@ export default function StoreFooter({ categories }: { categories: CollectionCate
       <div><h2>Tu compra</h2><Link href="/mi-cuenta">Mi cuenta y pedidos</Link><Link href="/envios">Envíos y entregas</Link><Link href="/cambios-y-devoluciones">Cambios y devoluciones</Link><Link href="/#como-comprar">Cómo comprar</Link></div>
       <div><h2>Estamos para ti</h2><p>Te ayudamos con tu elección y coordinamos tu pedido por WhatsApp.</p><a className="shop-footer-contact" href={`https://wa.me/${WHATSAPP_OWNER_NUMBER}`} target="_blank" rel="noopener noreferrer">Escríbenos <ArrowUpRight size={16} /></a><span>{WHATSAPP_PHONE_DISPLAY}</span></div>
     </div>
-    <div className="shop-footer-bottom shop-container"><span>© {new Date().getFullYear()} Galia Luna · República Dominicana</span><div><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link><span>Precios en RD$</span></div></div>
+    <div className="shop-footer-bottom shop-container">
+      <span>© {new Date().getFullYear()} Galia Luna · República Dominicana</span>
+      <div><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link><span>Precios en RD$</span></div>
+      <a className="shop-footer-credit" href="https://planosweb.com/" target="_blank" rel="noopener noreferrer">
+        <span>Diseño y desarrollo por</span>
+        <strong>PlanosWeb</strong>
+        <ArrowUpRight size={13} aria-hidden="true" />
+      </a>
+    </div>
   </footer>;
 }
